@@ -114,9 +114,9 @@ All scripts are plain Python, read-only except for the files they are asked to w
 
 | Script | Purpose | Needs |
 |---|---|---|
-| `scripts/audit_html.py` | Static accessibility and UX lint, `file:line` findings, CI exit code | Python 3.8+ |
-| `scripts/contrast.py` | WCAG contrast for a pair or a palette, with fix suggestions | Python 3.8+ |
-| `scripts/make_tokens.py` | Contrast-gated design tokens (light and dark) from one brand colour | Python 3.8+ |
+| `scripts/audit_html.py` | Static accessibility and UX lint, `file:line` findings, CI exit code | Python 3.10+ |
+| `scripts/contrast.py` | WCAG contrast for a pair or a palette, with fix suggestions | Python 3.10+ |
+| `scripts/make_tokens.py` | Contrast-gated design tokens (light and dark) from one brand colour | Python 3.10+ |
 | `scripts/screenshot.py` | Multi-width screenshots plus measured layout problems | Playwright |
 
 ## 7. Output conventions

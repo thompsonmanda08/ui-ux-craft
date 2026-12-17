@@ -22,7 +22,7 @@ Not sure where something fits? Open an issue and ask.
 ```bash
 git clone https://github.com/thompsonmanda08/ui-ux-craft.git
 cd ui-ux-craft
-python -m unittest discover tests -v      # needs only Python 3.8+
+python -m unittest discover tests -v      # needs only Python 3.10+
 ```
 
 To try your change with a real agent, copy the skill into a test project:

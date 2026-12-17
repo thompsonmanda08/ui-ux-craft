@@ -80,7 +80,7 @@ Download `ui-ux-craft.skill` from the [Releases](../../releases) page and upload
 
 ### Optional: screenshots
 
-Three of the four scripts need only Python 3.8+. The render check also needs Playwright:
+Three of the four scripts need only Python 3.10+. The render check also needs Playwright:
 
 ```bash
 pip install playwright && playwright install chromium
