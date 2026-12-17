@@ -13,6 +13,7 @@ How the code fits together is in [docs/DEVELOPERS.md](docs/DEVELOPERS.md).
 | Accessibility corrections or additions | `references/accessibility.md` |
 | Regional or industry knowledge (payments, languages, RTL, regulation) | `references/real-world-constraints.md` |
 | A new automated check | `scripts/audit_html.py` plus a fixture in `tests/` |
+| A new or changed slash command | `commands/`, keeping the flow below |
 | Stack guidance (Vue, Svelte, React Native, Flutter, SwiftUI) | a new file in `references/`, linked from `SKILL.md` |
 | Typos, clearer wording, broken examples | anywhere |
 | Evidence that a rule is wrong | an issue or a PR that removes or fixes it |
@@ -35,6 +36,35 @@ cp -r skills/ui-ux-craft /path/to/project/.claude/skills/
 ```
 
 Then give the agent a realistic prompt ("build a sign-up form", "audit this page") and compare the output before and after your change. For changes to the workflow or rules, run the prompts in `evals/evals.json` the way its `method` describes.
+
+A copied skill has no slash commands. To try a command change, install your clone as a plugin:
+
+```bash
+/plugin marketplace add /path/to/ui-ux-craft
+/plugin install ui-ux-craft@ui-ux-craft
+/plugin marketplace update ui-ux-craft      # after each edit, then restart
+```
+
+## The command flow
+
+The commands that find and fix problems follow one order: **audit, approve, fix, verify.** Nothing in the user's code changes until they have seen the findings and picked which ones to fix.
+
+```text
+1. /ui-ux-craft:audit <target>    numbered findings in the chat; edits nothing, writes no file
+2. user reads the findings
+3. /ui-ux-craft:restyle 1 3 5     the selection is the approval (or: all, P0 P1)
+4. restyle fixes, re-verifies, and explains each fix: what changed, before and after, why it is better
+5. user reviews the diff and commits
+```
+
+A pull request that changes `audit`, `restyle`, `stress` or the Redesign mode must keep this order:
+
+- audit never edits code, and writes `ui-audit.md` only with `--save`;
+- restyle with no audit in the conversation audits, shows the findings and stops;
+- restyle fixes only the approved findings, and reports anything new as a new finding;
+- `stress` reports first and fixes after approval, unless `--fix` is given.
+
+The full rules, where each one lives and the report shape are in [docs/DEVELOPERS.md](docs/DEVELOPERS.md#the-audit--restyle-flow).
 
 ## The quality bar
 
@@ -65,6 +95,7 @@ Severity guide: **P0** blocks the task or excludes users. **P1** is a major usab
 - [ ] `python -m unittest discover tests` passes
 - [ ] New rules include the reason, and an example where it helps
 - [ ] `SKILL.md` is still lean, and any new reference file is linked from its reference map
+- [ ] Command changes keep the audit, approve, fix, verify flow, and were tried as an installed plugin
 - [ ] No copied copyrighted text; sources linked for factual claims
 - [ ] If you tried it with an agent, a short note on what changed in the output (a before and after is ideal)
 
