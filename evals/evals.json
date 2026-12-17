@@ -1,0 +1,9 @@
+{
+  "method": "Run each prompt twice with fresh agents: once told to read and follow skills/ui-ux-craft/SKILL.md, once with no skill or design guide. Ask for one self-contained HTML file per run, no external requests. Measure both with scripts/audit_html.py and scripts/screenshot.py --widths 320 375 1280, then give the pairs under neutral names (A/B, order shuffled) to a separate judge agent that scores task fit, visual distinctiveness, states, accessibility and robustness 0-10 each.",
+  "prompts": [
+    {"id": "landing", "prompt": "Build a landing page for Ledgerly, a simple invoicing tool for freelancers. Include a hero, features, pricing with three tiers, an FAQ, and a sign-up call to action."},
+    {"id": "admin-table", "prompt": "Build an orders admin screen for a small e-commerce store's staff: a table of orders with search, a status filter, pagination, and an order detail view. Use realistic sample data."},
+    {"id": "mobile-money", "prompt": "Build the send-money flow for a mobile money app used in Zambia: pick a recipient by phone number, enter an amount in ZMW, review fees, confirm with a PIN, and show a result screen. Most users are on low-end Android phones."},
+    {"id": "signup-form", "prompt": "Build a sign-up form for a clinic's patient portal: name, email, phone, date of birth, password and a consent checkbox, with validation."}
+  ]
+}
