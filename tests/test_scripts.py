@@ -146,6 +146,14 @@ class SkillStructure(unittest.TestCase):
         for name in os.listdir(os.path.join(SKILL, "references")):
             self.assertIn(f"references/{name}", text, f"{name} is not in the reference map")
 
+    def test_commands_have_frontmatter(self):
+        commands = os.path.join(SKILL, "..", "..", "commands")
+        for name in ("audit.md", "restyle.md"):
+            with open(os.path.join(commands, name), encoding="utf-8") as f:
+                text = f.read()
+            self.assertTrue(text.startswith("---\ndescription: "), name)
+            self.assertIn("$ARGUMENTS", text, name)
+
 
 if __name__ == "__main__":
     unittest.main()

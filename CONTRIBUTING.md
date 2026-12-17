@@ -2,6 +2,8 @@
 
 Thank you for helping. The goal is simple and ambitious: **the best open-source UI/UX skill for AI coding agents**. No single person knows every pattern, platform, language and context, so this only works as a shared project. Small pull requests are as welcome as large ones.
 
+How the code fits together is in [docs/DEVELOPERS.md](docs/DEVELOPERS.md).
+
 ## Ways to contribute
 
 | Contribution | Where it goes |

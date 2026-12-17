@@ -107,9 +107,24 @@ Show me two different directions for the landing page before you build anything.
 
 You can also name it directly: "Use the ui-ux-craft skill to review this form."
 
+### Slash commands (Claude Code plugin)
+
+| Command | What it does |
+|---|---|
+| `/ui-ux-craft:audit [files, URL or diff]` | Finds issues, scores the UI out of 100, writes ranked `file:line` findings to `ui-audit.md`. Changes no code. |
+| `/ui-ux-craft:restyle [target] [--only P0,P1]` | Fixes the findings in `ui-audit.md` (auditing first if needed), re-runs the checks, reports before and after. |
+
+Full guide: [docs/USAGE.md](docs/USAGE.md). Working on the skill itself: [docs/DEVELOPERS.md](docs/DEVELOPERS.md).
+
 ## What is inside
 
 ```
+commands/
+├── audit.md                       # /ui-ux-craft:audit
+└── restyle.md                     # /ui-ux-craft:restyle
+docs/
+├── USAGE.md                       # how to use the skill and commands
+└── DEVELOPERS.md                  # architecture, scripts, tests, releasing
 skills/ui-ux-craft/
 ├── SKILL.md                       # the workflow, modes, non-negotiables, anti-slop checks
 ├── references/
