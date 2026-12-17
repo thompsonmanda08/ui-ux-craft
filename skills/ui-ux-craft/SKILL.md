@@ -16,7 +16,7 @@ Taste here means decisions you can defend. Every choice (a type size, a colour, 
 |---|---|---|
 | Something new (page, app, flow, component) | **Build** | Steps 1 to 7 |
 | An existing UI made better | **Redesign** | Audit and measure the current UI first (step 6) and keep the numbers, then steps 2 to 7 on the weak parts only; report before and after |
-| A review or critique | **Audit** | Run the scripts, score with `references/audit-rubric.md`, report findings as `file:line`, ranked. Do not edit unless asked |
+| A review or critique | **Audit** | Run the scripts, score with `references/audit-rubric.md`, report findings as `file:line`, ranked. Do not edit unless asked. For a diff or PR, also check drift (a new button style, colour or spacing value the system does not have, a hand-rolled copy of an existing component) and state regressions (a loading, empty or error case the old code had), and give a blocking or non-blocking verdict per file |
 | "Make it feel finished" | **Polish** | Steps 4 and 6: states, spacing, type, motion, copy, accessibility, stress test |
 | Options or a direction | **Explore** | Produce two or three genuinely different directions (different structure, not colour swaps), state each trade-off, recommend one |
 | Tokens, components, consistency | **System** | Step 3 in depth: `scripts/make_tokens.py`, then a component inventory and `DESIGN.md` |

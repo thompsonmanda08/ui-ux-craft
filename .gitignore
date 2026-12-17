@@ -5,3 +5,6 @@ shots/
 node_modules/
 .venv/
 *.skill
+
+# reference screenshots: local only, not ours to redistribute
+research/

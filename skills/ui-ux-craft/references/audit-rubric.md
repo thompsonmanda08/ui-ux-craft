@@ -40,7 +40,7 @@ Interpretation: **90+** ship-ready; **75 to 89** good, fix P1s; **60 to 74** nee
 ## Quick diagnostics per dimension
 **Task clarity**: Can a new user say what to do in 5 seconds? Are there two competing primary buttons? Can steps or fields be removed or deferred?
 **Hierarchy and layout**: Blur the screenshot; does the main element still stand out? Is spacing between groups larger than within groups? Any text lines longer than about 75 characters? Any fixed widths? Count the distinct left edges of text blocks: two or three reads as composed, more reads as scattered.
-**Visual system**: Count distinct font sizes (target 6 or fewer), colours (one accent), radii (one or two), shadows (two or three). Any hard-coded values?
+**Visual system**: Count distinct font sizes (target 6 or fewer), colours (one accent), radii (one or two), shadows (two or three). Any hard-coded values? Spacing off the 4px scale? Do nested radii follow outer minus padding? Do all shadows fall the same way? On dark, does each raised surface get lighter, and is `color-scheme` set?
 **States**: Open the product with no data, slow network, and a forced error. Is anything blank, jumpy, or silent?
 **Accessibility**: Can you finish the task with a keyboard? Is focus visible and not hidden? Do all inputs have labels? Pairs pass contrast? 200% zoom OK?
 **Content**: Any "Submit", "OK", "Error", lorem ipsum? Are errors specific? Is terminology consistent?

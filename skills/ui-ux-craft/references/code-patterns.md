@@ -168,7 +168,24 @@ Tailwind: `motion-safe:transition-transform motion-reduce:transition-none`.
 - On client navigation, move focus to the new page heading and update the document title.
 - Virtualise very long lists; give list items stable keys.
 
-## 15. Bugs that survive a code read
+## 15. Layout traps
+```css
+/* Incorrect */
+.page { height: 100%; }              /* does nothing unless every ancestor has a height */
+.hero { height: 100vh; }             /* hides content under the mobile URL bar */
+.modal { z-index: 9999; } .tip { z-index: 99999; }   /* escalation war */
+.card { margin-bottom: 24px; } .card:last-child { margin-bottom: 0; }
+
+/* Correct */
+.page { min-height: 100dvh; }
+.layer { isolation: isolate; }       /* new stacking context; children use small z-index values */
+:root { --z-dropdown: 10; --z-sticky: 20; --z-overlay: 30; --z-toast: 40; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.center { display: grid; place-items: center; }
+@layer reset, base, components, utilities;   /* order decides, not specificity or !important */
+```
+
+## 16. Bugs that survive a code read
 Seen repeatedly in generated UI. Each one passed a careful read and only shows when the page runs.
 - **`display` beats `hidden`.** Any author rule like `.card { display: flex }` overrides the `hidden` attribute, so "hidden" panels stay visible. Add `[hidden] { display: none !important; }` to the base styles.
 - **A theme toggle that pins the theme.** Writing `data-theme` on every load stops the page following later OS changes. Only write it when the person picks a theme, and offer "System" as a choice.

@@ -49,7 +49,7 @@ Delight never buys back a failure higher up the list.
 | 2 to 5 equal top-level destinations on mobile | Bottom tab bar (label every icon) |
 | 5 to 9 destinations, desktop, app-like | Persistent left sidebar, collapsible, grouped |
 | Content site, few sections | Top nav; collapse to a menu on mobile |
-| Deep hierarchy | Sidebar plus breadcrumbs; show current location |
+| Deep hierarchy | Sidebar plus breadcrumbs; show current location. Breadcrumbs: every crumb but the last is a link; the last names this page, matches its title and is not styled as a link; past about four levels fold the middle into one menu but keep the first level and the last two; on phones show one "Back to <parent>" link at least 44px tall |
 | Large catalogue | Search first, then filters, then browse |
 | Occasional or secondary links | Footer, or an overflow menu |
 

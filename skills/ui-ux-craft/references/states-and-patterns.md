@@ -74,6 +74,8 @@ Anatomy: **what happened** (plain language) + **why**, if known + **what to do**
 - Start with the decisions the viewer must make, then choose the minimum numbers and charts that inform those. Each element answers a question; title it as the question or finding.
 - Top-left holds the most important metric; show change and context (vs previous period, vs target), not just a number.
 - Prefer a few KPI tiles plus one or two charts and a table for detail over twelve equal widgets.
+- **KPI row**: four tiles per row at most (a fifth gets skipped), one headline number per tile with the rest in the detail view, units on the value ("$48.2k", not "Revenue ($)"), and every delta names its period ("+8% vs last 7 days").
+- **Colour only the outlier**: neutral deltas by default; the one number that is off gets the semantic colour. Judge by meaning, not sign: churn up 1.2% is bad, so red, while revenue up is not news. Colouring every delta green or red hides the one that matters.
 - Provide date range and filter controls near the data, with clear current-selection state and an obvious reset.
 - Handle empty, loading and error per widget so one failure does not blank the page.
 - Charts: label axes and units, start bars at zero, direct labels, accessible colours, a table or text alternative. Load the `dataviz` skill if available.

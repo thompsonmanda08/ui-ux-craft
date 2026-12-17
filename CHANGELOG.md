@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- UI geometry rules in `visual-design.md`: line height and tracking per type step, one gap per role and `gap` over child margins, container cap with fixed gutters, `minmax(0, 1fr)` and auto-fit card lists, nested radius including borders, a two-layer shadow system with one light source, icon grid and stroke rules, image ratios and crops, optical corrections, and dark mode elevation, accents and `color-scheme`
+- KPI row and breadcrumb rules; layout traps (`100%` height, `100vh`, z-index escalation, `@layer`) in `code-patterns.md`; drift and state-regression checks for diff reviews
+- `audit_html.py` flags a dark theme without `color-scheme`; `make_tokens.py` now emits it
+
 ## 1.0.0
 
 First public release.

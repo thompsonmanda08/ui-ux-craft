@@ -180,6 +180,10 @@ def main():
         css.append("@media (prefers-color-scheme: dark) {\n" +
                    css_block("  :root:not([data-theme=\"light\"])", themes["dark"], "    ") + "\n}")
         css.append(css_block(':root[data-theme="dark"]', themes["dark"]))
+        # native inputs, selects and scrollbars follow color-scheme, not our variables
+        css.append(':root { color-scheme: light dark; }\n'
+                   ':root[data-theme="light"] { color-scheme: light; }\n'
+                   ':root[data-theme="dark"] { color-scheme: dark; }')
     css.append("@media (prefers-reduced-motion: reduce) {\n  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; }\n}")
     css.append(":focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }")
     with open(os.path.join(args.out, "tokens.css"), "w", encoding="utf-8") as f:

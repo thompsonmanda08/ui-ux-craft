@@ -56,6 +56,25 @@ class AuditHtml(unittest.TestCase):
         self.assertEqual(found, [("no-accessible-name", 4)])
 
 
+    def test_dark_theme_needs_color_scheme(self):
+        head = '<!doctype html><html lang="en"><head><title>t</title><meta name="viewport" content="width=device-width">'
+        body = '</head><body><main><h1>t</h1></main></body></html>'
+        cases = {
+            "<style>@media (prefers-color-scheme: dark){body{background:#111}}</style>": True,
+            "<style>:root{color-scheme:light dark}@media (prefers-color-scheme: dark){body{background:#111}}</style>": False,
+            "<style>:root{color-scheme:light dark}.dark{background:#111}</style>": True,
+            "<style>:root{color-scheme:light dark}.dark{color-scheme:dark;background:#111}</style>": False,
+        }
+        for css, flagged in cases.items():
+            with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+                f.write(head + css + body)
+            try:
+                rules = [x["rule"] for x in json.loads(run("audit_html.py", f.name, "--json").stdout)]
+            finally:
+                os.unlink(f.name)
+            self.assertEqual("color-scheme" in rules, flagged, css)
+
+
 class Contrast(unittest.TestCase):
     def test_known_ratios(self):
         sys.path.insert(0, SCRIPTS)
@@ -109,6 +128,8 @@ class MakeTokens(unittest.TestCase):
                 check = run("contrast.py", "--palette", palette)
                 self.assertEqual(check.returncode, 0, check.stdout)
                 self.assertNotIn("FAIL", check.stdout)
+                with open(os.path.join(out, "tokens.css"), encoding="utf-8") as f:
+                    self.assertIn('[data-theme="dark"] { color-scheme: dark; }', f.read())
 
 
 class SkillStructure(unittest.TestCase):

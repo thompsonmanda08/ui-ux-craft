@@ -219,6 +219,17 @@ class Auditor(HTMLParser):
             prev = level
 
         self._css_checks()
+        # a dark theme without color-scheme leaves native fields, scrollbars and the load flash light
+        toggle = re.search(r"\.dark\b|data-theme\s*=\s*[\"']?dark", raw)
+        media = re.search(r"prefers-color-scheme\s*:\s*dark", raw)
+        if toggle and not re.search(r"(?<![\w-])color-scheme\s*:\s*dark\b", raw):
+            self.add(raw[:toggle.start()].count("\n") + 1, "P2", "color-scheme",
+                     "Dark theme toggle without color-scheme:dark on its selector; native inputs, selects "
+                     "and scrollbars stay light when the user picks dark.")
+        elif media and not toggle and not re.search(r"(?<![\w-])color-scheme\s*:|name=[\"']?color-scheme", raw):
+            self.add(raw[:media.start()].count("\n") + 1, "P2", "color-scheme",
+                     "Dark theme without color-scheme; add :root{color-scheme:light dark} so native "
+                     "inputs, selects and scrollbars follow it.")
 
     def _css_checks(self):
         sources = list(self.css_chunks) + self.inline_styles
