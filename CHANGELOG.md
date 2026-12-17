@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1
 
 - Docs: the command flow is written out the same way in README, `docs/USAGE.md`, `docs/DEVELOPERS.md` and `CONTRIBUTING.md`:
   1. `/ui-ux-craft:audit <target>` shows numbered findings in the chat, edits nothing, writes no file (`--save` keeps `ui-audit.md`)
