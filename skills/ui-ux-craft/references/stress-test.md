@@ -31,8 +31,8 @@ Layouts are usually designed with tidy sample data and then meet real data. Feed
 | Break | Fix |
 |---|---|
 | Long word pushes the page wider than the screen | `overflow-wrap: anywhere` (or `break-word`) on text containers; `min-width: 0` on flex and grid children |
-| Flex child refuses to shrink, truncation does not work | `min-width: 0` on the flex item, then `overflow: hidden; text-overflow: ellipsis; white-space: nowrap` |
-| Card heights uneven, buttons misaligned | Grid with `align-items: stretch`; push actions down with `margin-top: auto`; clamp text with `line-clamp` |
+| Flex child refuses to shrink, text overflows | `min-width: 0` on the flex item, then let it wrap (`overflow-wrap: anywhere`). Ellipsis (`overflow: hidden; text-overflow: ellipsis; white-space: nowrap`) only for scannable labels, never for headings, answer options or errors |
+| Card heights uneven, buttons misaligned | Grid with `align-items: stretch`; push actions down with `margin-top: auto`; clamp only teaser text with `line-clamp`, with the full text one click away |
 | Button label wraps or overflows | Allow wrapping with adequate padding, or shorten copy; never a fixed width |
 | Image missing leaves a hole or collapses | Reserve `aspect-ratio`, background placeholder, `object-fit: cover`, an `onerror` fallback (initials or icon) |
 | Number column misaligned | `text-align: right; font-variant-numeric: tabular-nums`; abbreviate large values with a full value on hover or tap |

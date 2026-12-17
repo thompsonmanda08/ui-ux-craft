@@ -67,7 +67,7 @@ Anatomy: **what happened** (plain language) + **why**, if known + **what to do**
 - Row density options; sticky header for long tables; sticky first column when scrolling horizontally.
 - Row actions: primary action on row click; secondary in an overflow menu; bulk actions appear when rows are selected, with a selected count.
 - **Responsive**: on phones turn each row into a stacked card with the key field as the title, or keep the table in a horizontally scrollable region with a visible hint and a sticky identifying column.
-- Truncation: truncate with ellipsis plus title or tooltip, never clip silently; give a way to see full values.
+- Truncation: only for scannable labels in repeated rows (names in a list, file names), with the full value one tap or hover away; never clip silently. Never truncate text people must read to decide or answer: headings, answer options, errors, prices, terms. Let those wrap; if wrapping is too tall, step the size down one level of the type scale.
 - Use real table markup (`th scope`, `caption`) so assistive tech can navigate.
 
 ## Dashboards

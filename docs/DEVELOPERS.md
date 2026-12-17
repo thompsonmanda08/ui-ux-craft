@@ -33,10 +33,10 @@ research/                         # local-only reference material, gitignored, n
 
 ## The audit → restyle contract
 
-`/ui-ux-craft:audit` writes `ui-audit.md` at the user's project root. `/ui-ux-craft:restyle` reads it. Keep these fields stable if you change either command:
+Order is fixed: audit, approve, fix, verify. `/ui-ux-craft:audit` never edits source; it writes `ui-audit.md` at the user's project root and asks which findings to fix. `/ui-ux-craft:restyle` fixes only the selected findings; with no current audit it audits and stops. Keep these fields stable if you change either command:
 
 - the score out of 100 and a blocking or non-blocking verdict;
-- findings with severity (P0 to P3), location (`file:line` or element), problem, user impact, fix, and rule id;
+- findings numbered across severities (P0 to P3), each with location (`file:line` or element), problem with a concrete case, fix, and the cost of skipping it;
 - a "Measured" section (scripts that ran, raw counts) and a "Not checked" line.
 
 Restyle marks each finding fixed, skipped (with a reason) or needs a decision, and records the new score.

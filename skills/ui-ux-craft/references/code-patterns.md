@@ -66,7 +66,7 @@ Tailwind: `min-h-11 min-w-11` on touch layouts; at least `min-h-6 min-w-6` on de
 .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .body { overflow-wrap: anywhere; }
 ```
-Tailwind: `min-w-0 truncate` on the flex child; `break-words` on body text. Give truncated text a `title` or an expand affordance.
+Tailwind: `min-w-0 truncate` on the flex child; `break-words` on body text. Give truncated text a `title` or an expand affordance. Truncate only labels people scan; headings, answer options and errors wrap (`break-words`, `text-balance` on headings) and never get `truncate` or `line-clamp`.
 
 ## 7. Images reserve space and have alternatives
 ```jsx

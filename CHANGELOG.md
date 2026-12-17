@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Audit, approve, fix: `/ui-ux-craft:audit` numbers its findings and asks which to fix; `/ui-ux-craft:restyle` fixes only the selection (`all`, `1 3 5`, `P0 P1`) and, with no current audit, audits and stops, and after fixing explains each change (before, after, why it is better); `/ui-ux-craft:stress` reports first and fixes after approval or with `--fix`
+- Truncation only for scannable labels; headings, answer options, errors and prices wrap or step down a size, never `truncate` or `line-clamp`
+
 ## 1.2.0
 
 - Commands: `/ui-ux-craft:stress` (worst-case data, report and fix), `/ui-ux-craft:tokens` (contrast-checked tokens wired in and recorded in `DESIGN.md`), `/ui-ux-craft:explore` (two or three structural directions, optional `--build`)

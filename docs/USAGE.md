@@ -16,19 +16,20 @@ Optional, for rendered checks: `pip install playwright && playwright install chr
 
 ## 2. Commands (Claude Code plugin)
 
+The order is always **audit, approve, fix, verify**. Nothing is changed until you have seen the findings and picked which to fix.
+
 ### `/ui-ux-craft:audit [target]`
 
-Finds problems and changes no code.
+Finds problems and changes no code, even if your message also says "fix".
 
 ```text
 /ui-ux-craft:audit                          # UI files changed in your git diff
 /ui-ux-craft:audit src/app/checkout/        # a folder
-/ui-ux-craft:audit index.html               # one file
 /ui-ux-craft:audit http://localhost:3000    # a running page (needs Playwright)
 /ui-ux-craft:audit diff                     # only the diff, plus drift from your design system
 ```
 
-You get a score out of 100, findings ranked P0 to P3 with `file:line` and a concrete fix, and a `ui-audit.md` file at the project root.
+You get a score out of 100 and findings numbered across P0 to P3. Each has where it is, the problem with a concrete case, the smallest fix, and what skipping it costs. The same report is saved to `ui-audit.md`. It ends by asking which to fix.
 
 | Severity | Meaning |
 |---|---|
@@ -37,27 +38,29 @@ You get a score out of 100, findings ranked P0 to P3 with `file:line` and a conc
 | P2 | Visible quality gap (inconsistent spacing, off-scale type, missing dark `color-scheme`) |
 | P3 | Polish |
 
-### `/ui-ux-craft:restyle [target] [--only P0,P1]`
+### `/ui-ux-craft:restyle [all | 1 3 5 | P0 P1]`
 
-Fixes what the audit found. It reads `ui-audit.md` (or runs the audit first), fixes from P0 down, using your existing tokens and components, then re-runs the checks and reports the score before and after.
+Fixes the findings you approve. Running it is the approval. Afterwards it explains each fix: what changed, before and after, and why it is better for the user, with measurements where there are some.
 
 ```text
 /ui-ux-craft:restyle                        # fix everything in ui-audit.md
-/ui-ux-craft:restyle --only P0,P1           # only the serious issues
-/ui-ux-craft:restyle src/components/Card.tsx
+/ui-ux-craft:restyle 1 3 5                  # only findings 1, 3 and 5
+/ui-ux-craft:restyle P0 P1                  # only the serious ones
 ```
 
-What restyle will not do: change behaviour, routes, data flow or public props, or swap your stack. Fixes that need a product decision (copy, removing a feature) are listed for you, not guessed.
+If there is no current `ui-audit.md`, restyle runs the audit, shows the findings and stops without editing. Run it again with your selection.
 
-Typical loop: `audit`, read `ui-audit.md`, `restyle`, review the diff, commit.
+What restyle will not do: change behaviour, routes, data flow or public props, swap your stack, or fix something you did not approve. Problems it notices while fixing are added to the report as new findings. Fixes that need a product decision are listed, not guessed.
 
-### `/ui-ux-craft:stress <component> [--report-only]`
+Typical loop: `/ui-ux-craft:audit`, read the findings, `/ui-ux-craft:restyle 1 2 4`, review the diff, commit.
 
-Feeds worst-case data into every dynamic slot (60-character and unbroken names, Arabic and Thai text, 0, 1 and 1,000 items, huge numbers, missing images), renders at 320, 375 and 1280px, and reports each break with its fix. It fixes them with layout rules, never by trimming data. `--report-only` stops after the report.
+### `/ui-ux-craft:stress <component> [--fix]`
+
+Feeds worst-case data into every dynamic slot (60-character and unbroken names, Arabic and Thai text, 0, 1 and 1,000 items, huge numbers, missing images), renders at 320, 375 and 1280px, and reports each numbered break with its fix, then asks which to fix. `--fix` fixes straight away. Fixes use layout rules, never trimming data, and never truncate headings, answer options or errors.
 
 ```text
 /ui-ux-craft:stress src/components/StudentCard.tsx
-/ui-ux-craft:stress http://localhost:3000/payments --report-only
+/ui-ux-craft:stress http://localhost:3000/payments --fix
 ```
 
 ### `/ui-ux-craft:tokens <brand colour>`
