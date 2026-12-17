@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - Plugin slash commands: `/ui-ux-craft:audit` writes ranked findings to `ui-audit.md`; `/ui-ux-craft:restyle` fixes them, re-verifies and reports before and after
 - `docs/USAGE.md` (how to use) and `docs/DEVELOPERS.md` (architecture, scripts, tests, releasing)

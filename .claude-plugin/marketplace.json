@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Open-source UI/UX design skill for AI coding agents: design, build, audit and polish interfaces with accessibility, real-render verification and contrast-gated design tokens.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "ui-ux-craft",
       "source": "./",
       "description": "Design, build, redesign, audit and polish user interfaces with real UX rigor. WCAG 2.2 checks, design tokens, stress tests and screenshots.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "keywords": ["ui", "ux", "design", "accessibility", "wcag", "design-system", "design-tokens", "frontend", "tailwind", "react"],
       "skills": ["./skills/ui-ux-craft"]
