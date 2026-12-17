@@ -14,7 +14,7 @@ Check it loaded: in Claude Code, type `/` and look for `ui-ux-craft`. Update lat
 
 Optional, for rendered checks: `pip install playwright && playwright install chromium`.
 
-## 2. The two commands (Claude Code plugin)
+## 2. Commands (Claude Code plugin)
 
 ### `/ui-ux-craft:audit [target]`
 
@@ -50,6 +50,33 @@ Fixes what the audit found. It reads `ui-audit.md` (or runs the audit first), fi
 What restyle will not do: change behaviour, routes, data flow or public props, or swap your stack. Fixes that need a product decision (copy, removing a feature) are listed for you, not guessed.
 
 Typical loop: `audit`, read `ui-audit.md`, `restyle`, review the diff, commit.
+
+### `/ui-ux-craft:stress <component> [--report-only]`
+
+Feeds worst-case data into every dynamic slot (60-character and unbroken names, Arabic and Thai text, 0, 1 and 1,000 items, huge numbers, missing images), renders at 320, 375 and 1280px, and reports each break with its fix. It fixes them with layout rules, never by trimming data. `--report-only` stops after the report.
+
+```text
+/ui-ux-craft:stress src/components/StudentCard.tsx
+/ui-ux-craft:stress http://localhost:3000/payments --report-only
+```
+
+### `/ui-ux-craft:tokens <brand colour>`
+
+Generates accent and neutral ramps, role tokens for light and dark, and type, spacing, radius, shadow and motion scales. Every text and control pair must pass WCAG contrast or nothing is written. It then wires the tokens into your stack and records them in `DESIGN.md`.
+
+```text
+/ui-ux-craft:tokens #0a7d32
+/ui-ux-craft:tokens #1f5eff src/styles --no-dark
+```
+
+### `/ui-ux-craft:explore <brief> [--build]`
+
+Two or three directions that differ in layout, flow and density, not just colour, each as a working prototype with its trade-off, then a recommendation. `--build` goes on to build the recommended one with every state.
+
+```text
+/ui-ux-craft:explore "onboarding for a savings group app, first-time smartphone users"
+/ui-ux-craft:explore "admin dashboard for school fees" --build
+```
 
 ## 3. Without slash commands
 

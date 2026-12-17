@@ -9,6 +9,9 @@ How UI/UX Craft is built, and how to change it safely. For contribution rules an
 commands/                         # plugin slash commands
   audit.md                        #   /ui-ux-craft:audit
   restyle.md                      #   /ui-ux-craft:restyle
+  stress.md                       #   /ui-ux-craft:stress
+  tokens.md                       #   /ui-ux-craft:tokens
+  explore.md                      #   /ui-ux-craft:explore
 skills/ui-ux-craft/
   SKILL.md                        # loaded on every use: workflow, modes, non-negotiables (<200 lines)
   references/*.md                 # depth, loaded only when the task needs it
@@ -48,6 +51,12 @@ Restyle marks each finding fixed, skipped (with a reason) or needs a decision, a
 | `screenshot.py` | `main` | Playwright. Measures overflow, small targets, tiny text, unnamed inputs, console errors. |
 
 Rules for scripts: standard library only, no network, no telemetry, readable in a few minutes, honest `--help`.
+
+### Adding a command
+
+1. Add `commands/<name>.md` with `description` and `argument-hint` frontmatter and `$ARGUMENTS` in the body.
+2. Point it at the skill's mode, references and scripts (`${CLAUDE_PLUGIN_ROOT}/skills/ui-ux-craft/...`); do not restate rules that live in the skill.
+3. Add its file name to `test_commands_have_frontmatter`, and list it in README, `docs/USAGE.md` and the layout above.
 
 ### Adding a lint rule
 

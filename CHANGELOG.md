@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Commands: `/ui-ux-craft:stress` (worst-case data, report and fix), `/ui-ux-craft:tokens` (contrast-checked tokens wired in and recorded in `DESIGN.md`), `/ui-ux-craft:explore` (two or three structural directions, optional `--build`)
+
 ## 1.1.0
 
 - Plugin slash commands: `/ui-ux-craft:audit` writes ranked findings to `ui-audit.md`; `/ui-ux-craft:restyle` fixes them, re-verifies and reports before and after

@@ -113,6 +113,9 @@ You can also name it directly: "Use the ui-ux-craft skill to review this form."
 |---|---|
 | `/ui-ux-craft:audit [files, URL or diff]` | Finds issues, scores the UI out of 100, writes ranked `file:line` findings to `ui-audit.md`. Changes no code. |
 | `/ui-ux-craft:restyle [target] [--only P0,P1]` | Fixes the findings in `ui-audit.md` (auditing first if needed), re-runs the checks, reports before and after. |
+| `/ui-ux-craft:stress <component> [--report-only]` | Feeds worst-case data (long, RTL, empty, huge), reports what breaks, fixes it with layout rules. |
+| `/ui-ux-craft:tokens <brand colour>` | Contrast-checked light and dark tokens wired into your stack, recorded in `DESIGN.md`. |
+| `/ui-ux-craft:explore <brief> [--build]` | Two or three structurally different directions with trade-offs and a recommendation. |
 
 Full guide: [docs/USAGE.md](docs/USAGE.md). Working on the skill itself: [docs/DEVELOPERS.md](docs/DEVELOPERS.md).
 
@@ -121,7 +124,10 @@ Full guide: [docs/USAGE.md](docs/USAGE.md). Working on the skill itself: [docs/D
 ```
 commands/
 ├── audit.md                       # /ui-ux-craft:audit
-└── restyle.md                     # /ui-ux-craft:restyle
+├── restyle.md                     # /ui-ux-craft:restyle
+├── stress.md                      # /ui-ux-craft:stress
+├── tokens.md                      # /ui-ux-craft:tokens
+└── explore.md                     # /ui-ux-craft:explore
 docs/
 ├── USAGE.md                       # how to use the skill and commands
 └── DEVELOPERS.md                  # architecture, scripts, tests, releasing

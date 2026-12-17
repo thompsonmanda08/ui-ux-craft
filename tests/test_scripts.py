@@ -148,7 +148,7 @@ class SkillStructure(unittest.TestCase):
 
     def test_commands_have_frontmatter(self):
         commands = os.path.join(SKILL, "..", "..", "commands")
-        for name in ("audit.md", "restyle.md"):
+        for name in ("audit.md", "restyle.md", "stress.md", "tokens.md", "explore.md"):
             with open(os.path.join(commands, name), encoding="utf-8") as f:
                 text = f.read()
             self.assertTrue(text.startswith("---\ndescription: "), name)
