@@ -32,7 +32,7 @@ AI agents are good at producing interfaces that look fine in one screenshot and 
 |---|---|---|
 | **Build** | "Build a student enrolment flow" | A framed problem, structure before style, tokens, every state designed, verified code |
 | **Redesign** | "Make this admin console better" | An audit of what exists, then targeted fixes that respect your design system |
-| **Audit** | "Review this page" | A scored report (0 to 100) with `file:line` findings ranked P0 to P3 and concrete fixes |
+| **Audit** | "Review this page" | A scored report (0 to 100) with numbered `file:line` findings ranked P0 to P3 and concrete fixes; nothing is changed until you pick which to fix |
 | **Polish** | "Make it feel finished" | States, spacing, type, motion, microcopy, accessibility, stress test |
 | **Explore** | "Show me some directions" | Two or three structurally different designs with trade-offs and a recommendation |
 | **System** | "Set up our design tokens" | Contrast-gated light and dark tokens from one brand colour, plus a `DESIGN.md` |
@@ -108,6 +108,21 @@ Show me two different directions for the landing page before you build anything.
 You can also name it directly: "Use the ui-ux-craft skill to review this form."
 
 ### Slash commands (Claude Code plugin)
+
+Fixing always follows the same order: **audit, approve, fix, verify.** Nothing in your code changes until you have seen the findings and picked which ones to fix.
+
+```text
+1. /ui-ux-craft:audit src/app/quiz/         # numbered findings in the chat, no code changed, no file written
+2. read the findings                         # each has where, the problem, the fix, and what skipping it costs
+3. /ui-ux-craft:restyle 1 3 5                # fix only those (or: all, P0 P1)
+4. read the change report                    # per fix: what changed, before and after, why it is better
+5. review the diff and commit
+```
+
+- Run one command per message. If a message has two, only the last one runs.
+- Running `restyle` without an audit in the conversation makes it audit first, show the findings and stop, so you still approve before anything changes.
+- Findings live in the conversation. Add `--save` to the audit to keep them in `ui-audit.md`, for sharing or for fixing in a later session.
+- `stress` follows the same flow: it reports the breaks, then fixes the ones you approve. `--fix` skips the question.
 
 | Command | What it does |
 |---|---|
