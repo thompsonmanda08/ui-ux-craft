@@ -31,15 +31,41 @@ research/                         # local-only reference material, gitignored, n
 3. Scripts are run, not read. Their `--help` text is the interface the agent sees.
 4. Slash commands (`commands/*.md`) are prompt files. `$ARGUMENTS` is replaced by what the user typed. `${CLAUDE_PLUGIN_ROOT}` points at the installed plugin, so commands can reach `skills/ui-ux-craft/scripts/`. Commands exist only in the Claude Code plugin install; keep them thin and put the real rules in the skill so every agent gets them.
 
-## The audit → restyle contract
+## The audit → restyle flow
 
-Order is fixed: audit, approve, fix, verify. `/ui-ux-craft:audit` never edits source; it reports in the conversation and asks which findings to fix, and writes `ui-audit.md` only with `--save`. `/ui-ux-craft:restyle` takes the findings from the last audit in the conversation (or a saved `ui-audit.md`) and fixes only the selected ones; with no audit it audits and stops. Keep the report shape stable if you change either command:
+Users see this flow in the README and `docs/USAGE.md`. Any change to `audit`, `restyle` or `stress` must keep it.
+
+```text
+1. /ui-ux-craft:audit <target>    reports numbered findings in the chat; edits nothing, writes no file
+2. user reads the findings
+3. /ui-ux-craft:restyle 1 3 5     the selection is the approval (or: all, P0 P1)
+4. restyle fixes, re-verifies, and explains each fix
+5. user reviews the diff and commits
+```
+
+### Rules each command must keep
+
+| Rule | Where it lives | Why |
+|---|---|---|
+| Audit never edits source, even when the same message says "fix" | `commands/audit.md` | People must see the issues before anything changes |
+| Audit writes `ui-audit.md` only with `--save` | `commands/audit.md` | A report file left in the project is clutter nobody asked for |
+| Restyle with no audit audits, shows the findings and stops without editing | `commands/restyle.md` step 1 | Keeps the approval step when someone calls restyle first, or types both commands in one message (only the last one runs) |
+| Restyle reads findings from the last audit in the conversation, then a saved `ui-audit.md` | `commands/restyle.md` step 1 | The default path writes no file; `--save` covers later sessions |
+| Restyle fixes only the selection; new problems become new findings, unfixed | `commands/restyle.md` step 2 | No changes the user did not approve |
+| Restyle explains each fix: what changed (`file:line`), before and after, why it is better, with a measurement where there is one | `commands/restyle.md` step 4 | The user can judge a fix without reading the diff |
+| Stress reports and asks first; `--fix` skips the question | `commands/stress.md` step 5 | Same order as audit and restyle |
+| Redesign mode shows numbered findings and waits when the user can answer | `SKILL.md` mode table | Same flow for agents without slash commands |
+
+### Report shape
+
+Restyle and later sessions parse what audit writes, so keep this shape stable:
 
 - the score out of 100 and a blocking or non-blocking verdict;
 - findings numbered across severities (P0 to P3), each with location (`file:line` or element), problem with a concrete case, fix, and the cost of skipping it;
-- a "Measured" section (scripts that ran, raw counts) and a "Not checked" line.
+- a "Measured" section (scripts that ran, raw counts) and a "Not checked" line;
+- the closing question: which findings to fix (`fix all`, `fix 1 3 5`, `fix P0 P1`).
 
-Restyle marks each finding fixed, skipped (with a reason) or needs a decision, and records the new score.
+When the findings came from a saved `ui-audit.md`, restyle updates it: each finding is marked fixed, not fixed (with why), skipped or needs a decision, and the new score is recorded.
 
 ## Scripts
 
