@@ -16,9 +16,24 @@ Optional, for rendered checks: `pip install playwright && playwright install chr
 
 ## 2. Commands (Claude Code plugin)
 
-The order is always **audit, approve, fix, verify**. Nothing is changed until you have seen the findings and picked which to fix.
+### The flow
 
-### `/ui-ux-craft:audit [target]`
+Fixing always follows the same order: **audit, approve, fix, verify.** Nothing in your code changes until you have seen the findings and picked which ones to fix.
+
+```text
+1. /ui-ux-craft:audit src/app/quiz/         # numbered findings in the chat, no code changed, no file written
+2. read the findings                         # each has where, the problem, the fix, and what skipping it costs
+3. /ui-ux-craft:restyle 1 3 5                # fix only those (or: all, P0 P1)
+4. read the change report                    # per fix: what changed, before and after, why it is better
+5. review the diff and commit
+```
+
+- Run one command per message. If a message has two, only the last one runs.
+- Running `restyle` without an audit in the conversation makes it audit first, show the findings and stop, so you still approve before anything changes.
+- Findings live in the conversation. Add `--save` to the audit to keep them in `ui-audit.md`, for sharing or for fixing in a later session.
+- `stress` follows the same flow: it reports the breaks, then fixes the ones you approve. `--fix` skips the question.
+
+### `/ui-ux-craft:audit [target] [--save]`
 
 Finds problems and changes no code, even if your message also says "fix".
 
@@ -51,8 +66,6 @@ Fixes the findings you approve. Running it is the approval. Afterwards it explai
 If there is no audit in the conversation (or saved `ui-audit.md`), restyle runs the audit, shows the findings and stops without editing. Run it again with your selection.
 
 What restyle will not do: change behaviour, routes, data flow or public props, swap your stack, or fix something you did not approve. Problems it notices while fixing are added to the report as new findings. Fixes that need a product decision are listed, not guessed.
-
-Typical loop: `/ui-ux-craft:audit`, read the findings, `/ui-ux-craft:restyle 1 2 4`, review the diff, commit.
 
 ### `/ui-ux-craft:stress <component> [--fix]`
 
