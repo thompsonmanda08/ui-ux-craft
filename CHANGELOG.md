@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- No report file by default: `/ui-ux-craft:audit` reports in the conversation and writes `ui-audit.md` only with `--save`; `/ui-ux-craft:restyle` takes the findings from the last audit in the conversation, or a saved `ui-audit.md`
+
 ## 1.3.0
 
 - Audit, approve, fix: `/ui-ux-craft:audit` numbers its findings and asks which to fix; `/ui-ux-craft:restyle` fixes only the selection (`all`, `1 3 5`, `P0 P1`) and, with no current audit, audits and stops, and after fixing explains each change (before, after, why it is better); `/ui-ux-craft:stress` reports first and fixes after approval or with `--fix`

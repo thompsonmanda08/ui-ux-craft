@@ -111,7 +111,7 @@ You can also name it directly: "Use the ui-ux-craft skill to review this form."
 
 | Command | What it does |
 |---|---|
-| `/ui-ux-craft:audit [files, URL or diff]` | Finds issues, scores the UI out of 100, reports numbered `file:line` findings (also in `ui-audit.md`), then asks which to fix. Changes no code. |
+| `/ui-ux-craft:audit [files, URL or diff]` | Finds issues, scores the UI out of 100, reports numbered `file:line` findings (`--save` keeps them in `ui-audit.md`), then asks which to fix. Changes no code. |
 | `/ui-ux-craft:restyle [all \| 1 3 5 \| P0 P1]` | Fixes the approved findings, re-runs the checks, reports before and after. With no audit yet, it audits and stops for your approval. |
 | `/ui-ux-craft:stress <component> [--fix]` | Feeds worst-case data (long, RTL, empty, huge), reports what breaks, fixes after approval. |
 | `/ui-ux-craft:tokens <brand colour>` | Contrast-checked light and dark tokens wired into your stack, recorded in `DESIGN.md`. |

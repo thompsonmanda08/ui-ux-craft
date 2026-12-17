@@ -29,7 +29,7 @@ Finds problems and changes no code, even if your message also says "fix".
 /ui-ux-craft:audit diff                     # only the diff, plus drift from your design system
 ```
 
-You get a score out of 100 and findings numbered across P0 to P3. Each has where it is, the problem with a concrete case, the smallest fix, and what skipping it costs. The same report is saved to `ui-audit.md`. It ends by asking which to fix.
+You get a score out of 100 and findings numbered across P0 to P3. Each has where it is, the problem with a concrete case, the smallest fix, and what skipping it costs. It ends by asking which to fix. No file is written; add `--save` to keep the report as `ui-audit.md` (for sharing, or to fix in a later session).
 
 | Severity | Meaning |
 |---|---|
@@ -43,12 +43,12 @@ You get a score out of 100 and findings numbered across P0 to P3. Each has where
 Fixes the findings you approve. Running it is the approval. Afterwards it explains each fix: what changed, before and after, and why it is better for the user, with measurements where there are some.
 
 ```text
-/ui-ux-craft:restyle                        # fix everything in ui-audit.md
+/ui-ux-craft:restyle                        # fix everything from the last audit
 /ui-ux-craft:restyle 1 3 5                  # only findings 1, 3 and 5
 /ui-ux-craft:restyle P0 P1                  # only the serious ones
 ```
 
-If there is no current `ui-audit.md`, restyle runs the audit, shows the findings and stops without editing. Run it again with your selection.
+If there is no audit in the conversation (or saved `ui-audit.md`), restyle runs the audit, shows the findings and stops without editing. Run it again with your selection.
 
 What restyle will not do: change behaviour, routes, data flow or public props, swap your stack, or fix something you did not approve. Problems it notices while fixing are added to the report as new findings. Fixes that need a product decision are listed, not guessed.
 
@@ -86,8 +86,8 @@ Two or three directions that differ in layout, flow and density, not just colour
 The skill activates on its own for interface work. These prompts do the same jobs:
 
 ```text
-Audit src/app/dashboard/page.tsx and write the ranked findings to ui-audit.md.
-Fix every issue in ui-audit.md, then re-run the checks and show before and after.
+Audit src/app/dashboard/page.tsx and list the numbered findings. Do not fix yet.
+Fix findings 1, 2 and 4, then re-run the checks and explain each change.
 Build a mobile-first payment screen for users on mid-range Android phones with slow 4G.
 Create design tokens from brand colour #0a7d32 with dark mode, and write a DESIGN.md.
 Show me two different directions for the landing page before you build anything.

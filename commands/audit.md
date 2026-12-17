@@ -1,6 +1,6 @@
 ---
-description: Audit UI files or a page for UX, accessibility and visual issues; reports numbered findings to ui-audit.md and changes no code
-argument-hint: "[files, folder, URL or 'diff'] (default: changed UI files)"
+description: Audit UI files or a page for UX, accessibility and visual issues; reports numbered findings and changes no code
+argument-hint: "[files, folder, URL or 'diff'] [--save] (default: changed UI files)"
 ---
 
 Use the ui-ux-craft skill in **Audit** mode. This command reports only. **Change no source code**, even if asked in the same message to fix; fixing starts only after the user approves the findings.
@@ -28,7 +28,7 @@ Every finding needs a concrete case: this content, at this width or state, gives
 
 ## 4. Report
 
-Write `ui-audit.md` at the project root and show the same report in the reply:
+Give the report in the reply. Write no files, except `ui-audit.md` at the project root when `--save` was given (for sharing, or for fixing in a later session):
 
 - **What was audited**, in one or two sentences, and the score out of 100 from `references/audit-rubric.md`.
 - Findings grouped **P0**, **P1**, **P2**, **P3** (skip empty groups), **numbered across all groups** so the user can say "fix 1, 3 and 7". Each finding:

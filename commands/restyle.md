@@ -1,6 +1,6 @@
 ---
 description: Fix the approved findings from the last audit, then re-verify and report before and after. Audits and waits for approval first if there is no audit.
-argument-hint: "[all | 1 3 5 | P0 P1] (default: all findings in ui-audit.md)"
+argument-hint: "[all | 1 3 5 | P0 P1] (default: all findings from the last audit)"
 ---
 
 Use the ui-ux-craft skill to fix the findings of an audit. Order is fixed: **audit, approval, fix, verify.** Never fix what the user has not seen.
@@ -9,10 +9,10 @@ Selection: $ARGUMENTS
 
 ## 1. Find the approved audit
 
-Read `ui-audit.md` at the project root.
+Use the numbered findings from the last audit in this conversation. If there is none, use `ui-audit.md` at the project root if it exists and is newer than the files it covers.
 
-- **Missing, or older than the files it covers, or not covering what the user asked about:** run the audit exactly as `/ui-ux-craft:audit` describes, write `ui-audit.md`, show the numbered findings, ask which to fix, and **stop. Do not edit any file in this run**, even if the user's message also said "fix all".
-- **Present and current:** running this command is the approval. Fix the findings named in the selection (`all`, numbers such as `1 3 5`, or severities such as `P0 P1`). With no selection, fix all of them.
+- **No audit found, or it does not cover what the user asked about:** run the audit exactly as `/ui-ux-craft:audit` describes, show the numbered findings in the reply (no file), ask which to fix, and **stop. Do not edit any file in this run**, even if the user's message also said "fix all".
+- **Audit found:** running this command is the approval. Fix the findings named in the selection (`all`, numbers such as `1 3 5`, or severities such as `P0 P1`). With no selection, fix all of them.
 
 ## 2. Fix
 
@@ -28,7 +28,7 @@ Re-run the same scripts the audit ran, look at fresh screenshots, and do the key
 
 ## 4. Report
 
-Update `ui-audit.md`: mark each finding fixed, not fixed (with why), skipped or needs a decision, and record the new score. Then always explain the change in plain words. Reply with:
+Write no report file. If the findings came from `ui-audit.md`, update it: mark each finding fixed, not fixed (with why), skipped or needs a decision, and record the new score. Then always explain the change in plain words. Reply with:
 - score before and after;
 - for each approved finding, by number:
   - **Changed:** what was changed, and the `file:line`;
