@@ -7,6 +7,7 @@
 ![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-purple.svg)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 ![No dependencies](https://img.shields.io/badge/scripts-stdlib%20only-lightgrey.svg)
+[![Buy me a coffee](https://img.shields.io/badge/buy%20me%20a-coffee-orange.svg?logo=buymeacoffee)](https://buymeacoffee.com/thompsonmanda08)
 
 AI agents are good at producing interfaces that look fine in one screenshot and fail everywhere else: the empty list, the validation error, the 60-character name, the keyboard user, the mid-range Android phone on a slow connection. **UI/UX Craft** gives your agent a design process and a set of measuring tools, so the result is something people can actually use.
 
