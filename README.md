@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" width="128" height="128" alt="UI/UX Craft logo: a UI card with a check mark"></p>
+
 # UI/UX Craft: an open-source UI/UX design skill for AI coding agents
 
 **A free agent skill that makes Claude Code, Cursor, Codex, Gemini CLI, Windsurf and other AI coding agents design, build, audit and polish user interfaces with real UX rigor: accessible, responsive, tested on a real render, and free of "AI slop".**
